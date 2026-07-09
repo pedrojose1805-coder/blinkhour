@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Configurações | BlinkHour</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+</head>
+
+
+<body>
+
+
+
+
+<header class="topo">
+
+
+<div class="logo">
+
+
+<i class="fa-solid fa-eye"></i>
+
+
+<h1>BlinkHour</h1>
+
+
+</div>
+
+
+
+
+
+<nav class="menu">
+
+
+<a href="dashboard.html">
+Início
+</a>
+
+
+<a href="monitoramento.html">
+Monitoramento
+</a>
+
+
+<a href="relatorio.html">
+Relatórios
+</a>
+
+
+<a href="conquistas.html">
+Conquistas
+</a>
+
+
+<a href="configuracoes.html">
+Configurações
+</a>
+
+
+<a href="sobre.html">
+Sobre
+</a>
+
+
+</nav>
+
+
+
+
+
+<div class="acoes">
+
+
+<button class="icone">
+
+<i class="fa-solid fa-bell"></i>
+
+</button>
+
+
+
+<button class="icone">
+
+<i class="fa-solid fa-user"></i>
+
+</button>
+
+
+</div>
+
+
+
+</header>
+
+
+
+
+
+
+
+<section class="dashboard">
+
+
+
+<div class="boas-vindas card-destaque">
+
+
+<h2>
+⚙️ Configurações
+</h2>
+
+
+<p>
+
+Personalize sua experiência no BlinkHour.
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="config-box">
+
+
+<h3>
+🌙 Aparência
+</h3>
+
+
+
+<label>
+
+
+Modo Escuro
+
+
+<input type="checkbox" onclick="alternarTema()">
+
+
+
+</label>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="config-box">
+
+
+<h3>
+🔔 Notificações
+</h3>
+
+
+
+<label>
+
+
+Receber lembretes
+
+
+<input type="checkbox" checked>
+
+
+</label>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="config-box">
+
+
+<h3>
+⏰ Intervalo dos Alertas
+</h3>
+
+
+
+<select>
+
+
+<option>
+5 minutos
+</option>
+
+
+<option>
+10 minutos
+</option>
+
+
+<option selected>
+20 minutos
+</option>
+
+
+<option>
+30 minutos
+</option>
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="config-box">
+
+
+<h3>
+👤 Conta
+</h3>
+
+
+
+<p>
+Nome:
+</p>
+
+
+
+<input type="text" placeholder="Seu nome">
+
+
+
+<br><br>
+
+
+
+
+<button class="btn-principal">
+
+
+Salvar Alterações
+
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="config-box">
+
+
+<h3>
+🚪 Sessão
+</h3>
+
+
+
+
+<button class="btn-principal sair" onclick="logout()">
+
+
+
+Sair da Conta
+
+
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+<nav class="menu-inferior">
+
+
+<a href="dashboard.html">
+
+
+<i class="fa-solid fa-house"></i><br>
+
+Início
+
+
+</a>
+
+
+
+
+
+<a href="monitoramento.html">
+
+
+<i class="fa-solid fa-chart-line"></i><br>
+
+Monitor
+
+
+</a>
+
+
+
+
+
+<a href="conquistas.html">
+
+
+<i class="fa-solid fa-trophy"></i><br>
+
+Conquistas
+
+
+</a>
+
+
+
+
+
+<a href="configuracoes.html" class="ativo">
+
+
+<i class="fa-solid fa-gear"></i><br>
+
+Config.
+
+
+</a>
+
+
+
+</nav>
+
+
+
+
+
+
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>

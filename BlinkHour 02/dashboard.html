@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BlinkHour | Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+</head>
+
+
+<body>
+
+
+<header class="topo">
+
+
+<div class="logo">
+
+
+<i class="fa-solid fa-eye"></i>
+
+
+<h1>BlinkHour</h1>
+
+
+</div>
+
+
+
+<nav class="menu">
+
+
+<a href="dashboard.html">
+Início
+</a>
+
+
+<a href="monitoramento.html">
+Monitoramento
+</a>
+
+
+<a href="relatorio.html">
+Relatórios
+</a>
+
+
+<a href="conquistas.html">
+Conquistas
+</a>
+
+
+<a href="configuracoes.html">
+Configurações
+</a>
+
+
+<a href="sobre.html">
+Sobre
+</a>
+
+
+</nav>
+
+
+
+<div class="acoes">
+
+
+<button class="icone">
+
+<i class="fa-solid fa-bell"></i>
+
+</button>
+
+
+
+<button class="icone">
+
+<i class="fa-solid fa-user"></i>
+
+</button>
+
+
+</div>
+
+
+</header>
+
+
+
+
+
+<section class="dashboard">
+
+
+
+<div class="boas-vindas card-destaque">
+
+
+<h2>
+
+Olá, <span id="usuario">Usuário</span> 👋
+
+</h2>
+
+
+
+<p>
+
+Continue protegendo sua visão. Você está indo muito bem hoje!
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="cards">
+
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-eye"></i>
+
+
+<h3>
+Saúde Ocular
+</h3>
+
+
+<h1>
+92%
+</h1>
+
+
+
+<div class="barra-saude">
+
+<div></div>
+
+</div>
+
+
+
+<p>
+Excelente
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-clock"></i>
+
+
+<h3>
+Próxima Pausa
+</h3>
+
+
+<h1 id="timer">
+
+20:00
+
+</h1>
+
+
+
+<button class="btn-secundario"
+onclick="iniciarTimer()">
+
+
+Iniciar
+
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-display"></i>
+
+
+<h3>
+Tempo de Tela
+</h3>
+
+
+<h1>
+3h24
+</h1>
+
+
+<p>
+Hoje
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-trophy"></i>
+
+
+<h3>
+Conquistas
+</h3>
+
+
+<h1>
+12
+</h1>
+
+
+<p>
+Medalhas conquistadas
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="cards">
+
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-chart-line"></i>
+
+
+<h3>
+Meta Diária
+</h3>
+
+
+<h1>
+85%
+</h1>
+
+
+<p>
+Você está quase atingindo sua meta.
+</p>
+
+
+</div>
+
+
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-fire"></i>
+
+
+<h3>
+Sequência
+</h3>
+
+
+<h1>
+8 dias
+</h1>
+
+
+<p>
+Mantenha o ritmo!
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+<br>
+
+
+
+<button class="btn-principal"
+onclick="window.location.href='monitoramento.html'">
+
+
+Ir para o Monitoramento
+
+
+</button>
+
+
+
+</section>
+
+
+
+
+
+
+<nav class="menu-inferior">
+
+
+<a href="dashboard.html" class="ativo">
+
+
+<i class="fa-solid fa-house"></i><br>
+
+Início
+
+
+</a>
+
+
+
+
+<a href="monitoramento.html">
+
+
+<i class="fa-solid fa-chart-line"></i><br>
+
+Monitor
+
+
+</a>
+
+
+
+
+
+<a href="conquistas.html">
+
+
+<i class="fa-solid fa-trophy"></i><br>
+
+Conquistas
+
+
+</a>
+
+
+
+
+
+<a href="configuracoes.html">
+
+
+<i class="fa-solid fa-gear"></i><br>
+
+Config.
+
+
+</a>
+
+
+
+</nav>
+
+
+
+
+
+<script src="script.js"></script>
+
+
+
+<script>
+
+
+document.getElementById("usuario").innerHTML =
+
+localStorage.getItem("nome") || "Usuário";
+
+
+
+</script>
+
+
+</body>
+
+</html>

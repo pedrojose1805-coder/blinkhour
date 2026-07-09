@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Monitoramento | BlinkHour</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+</head>
+
+
+<body>
+
+
+
+<header class="topo">
+
+
+<div class="logo">
+
+
+<i class="fa-solid fa-eye"></i>
+
+
+<h1>BlinkHour</h1>
+
+
+</div>
+
+
+
+
+<nav class="menu">
+
+
+<a href="dashboard.html">
+Início
+</a>
+
+
+<a href="monitoramento.html">
+Monitoramento
+</a>
+
+
+<a href="relatorio.html">
+Relatórios
+</a>
+
+
+<a href="conquistas.html">
+Conquistas
+</a>
+
+
+<a href="configuracoes.html">
+Configurações
+</a>
+
+
+<a href="sobre.html">
+Sobre
+</a>
+
+
+</nav>
+
+
+
+
+<div class="acoes">
+
+
+<button class="icone">
+
+<i class="fa-solid fa-bell"></i>
+
+</button>
+
+
+
+<button class="icone">
+
+<i class="fa-solid fa-user"></i>
+
+</button>
+
+
+</div>
+
+
+</header>
+
+
+
+
+
+<section class="dashboard">
+
+
+
+<div class="boas-vindas card-destaque">
+
+
+<h2>
+👁️ Monitoramento
+</h2>
+
+
+<p>
+Acompanhe sua saúde ocular em tempo real.
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="cards">
+
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-display"></i>
+
+
+<h3>
+Tempo de Tela
+</h3>
+
+
+<h1>
+02h35
+</h1>
+
+
+<p>
+Hoje
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-eye"></i>
+
+
+<h3>
+Piscadas
+</h3>
+
+
+<h1>
+1.245
+</h1>
+
+
+<p>
+Hoje
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-clock"></i>
+
+
+<h3>
+Próxima Pausa
+</h3>
+
+
+<h1 id="timer">
+20:00
+</h1>
+
+
+
+<button class="btn-secundario"
+onclick="iniciarTimer()">
+
+
+Iniciar
+
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-heart"></i>
+
+
+<h3>
+Saúde Ocular
+</h3>
+
+
+<h1>
+92%
+</h1>
+
+
+
+
+<div class="barra-saude">
+
+
+<div></div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="cards">
+
+
+
+<div class="card">
+
+
+<h3>
+Histórico
+</h3>
+
+
+
+<p>
+08:00 ✔
+</p>
+
+
+<p>
+09:20 ✔
+</p>
+
+
+<p>
+10:40 ✔
+</p>
+
+
+<p>
+13:00 ✔
+</p>
+
+
+<p>
+15:20 ✔
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="card">
+
+
+<h3>
+Status
+</h3>
+
+
+
+<p>
+✅ Você está mantendo bons hábitos.
+</p>
+
+
+
+<p>
+Continue seguindo a regra 20-20-20.
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<br>
+
+
+
+
+<button class="btn-principal">
+
+
+Finalizar Sessão
+
+
+</button>
+
+
+
+
+</section>
+
+
+
+
+
+
+
+<nav class="menu-inferior">
+
+
+<a href="dashboard.html">
+
+
+<i class="fa-solid fa-house"></i><br>
+
+Início
+
+
+</a>
+
+
+
+
+
+<a href="monitoramento.html" class="ativo">
+
+
+<i class="fa-solid fa-chart-line"></i><br>
+
+Monitor
+
+
+</a>
+
+
+
+
+
+<a href="conquistas.html">
+
+
+<i class="fa-solid fa-trophy"></i><br>
+
+Conquistas
+
+
+</a>
+
+
+
+
+
+<a href="configuracoes.html">
+
+
+<i class="fa-solid fa-gear"></i><br>
+
+Config.
+
+
+</a>
+
+
+
+</nav>
+
+
+
+
+
+<script src="script.js"></script>
+
+
+
+</body>
+
+</html>

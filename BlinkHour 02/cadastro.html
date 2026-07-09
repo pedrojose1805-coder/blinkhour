@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+
+<head>
+
+
+<meta charset="UTF-8">
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Cadastro | BlinkHour</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="cadastro-container">
+
+
+
+<div class="cadastro-card">
+
+
+
+<div class="logo-cadastro">
+
+👁️
+
+</div>
+
+
+
+<h1>
+
+Vamos te conhecer!
+
+</h1>
+
+
+
+<p>
+
+Preencha seus dados para começar.
+
+</p>
+
+
+
+<input 
+type="text"
+id="nome"
+placeholder="Nome completo">
+
+
+
+<input 
+type="number"
+id="idade"
+placeholder="Idade">
+
+
+
+<select id="horas">
+
+
+<option value="">
+
+Horas de tela por dia
+
+</option>
+
+
+<option>
+
+Menos de 2 horas
+
+</option>
+
+
+<option>
+
+2 a 4 horas
+
+</option>
+
+
+<option>
+
+4 a 6 horas
+
+</option>
+
+
+<option>
+
+Mais de 6 horas
+
+</option>
+
+
+</select>
+
+
+
+
+<input
+type="password"
+id="senha"
+placeholder="Senha">
+
+
+
+<input
+type="password"
+id="confirmar"
+placeholder="Confirmar senha">
+
+
+
+
+
+<button onclick="criarConta()">
+
+Criar Conta
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+<script>
+
+
+function criarConta(){
+
+
+let nome=document.getElementById("nome").value;
+
+let idade=document.getElementById("idade").value;
+
+let horas=document.getElementById("horas").value;
+
+let senha=document.getElementById("senha").value;
+
+let confirmar=document.getElementById("confirmar").value;
+
+
+
+if(nome==""||idade==""||horas==""||senha==""||confirmar==""){
+
+
+alert("Preencha todos os campos.");
+
+return;
+
+
+}
+
+
+
+if(senha!=confirmar){
+
+
+alert("As senhas não coincidem.");
+
+return;
+
+
+}
+
+
+
+localStorage.setItem("nome",nome);
+
+localStorage.setItem("idade",idade);
+
+localStorage.setItem("horas",horas);
+
+
+localStorage.setItem("senha",senha);
+
+
+
+window.location.href="login.html";
+
+
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>

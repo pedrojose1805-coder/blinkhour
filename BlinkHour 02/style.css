@@ -1,0 +1,2339 @@
+/* ===========================================
+   BLINKHOUR v3
+   Desenvolvido por Gustavo de Oliveira
+=========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+
+}
+
+:root{
+
+--vermelho:#B11226;
+--vermelho-hover:#d81b34;
+
+--branco:#ffffff;
+
+--cinza:#f5f6fa;
+
+--cinza2:#ececec;
+
+--texto:#2f3640;
+
+--texto2:#666;
+
+--verde:#2ecc71;
+
+--azul:#3498db;
+
+--amarelo:#f1c40f;
+
+--sombra:
+
+0 10px 30px rgba(0,0,0,.08);
+
+--radius:22px;
+
+--transition:.35s;
+
+}
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+body{
+
+background:var(--cinza);
+
+color:var(--texto);
+
+min-height:100vh;
+
+overflow-x:hidden;
+
+}
+
+button{
+
+cursor:pointer;
+
+border:none;
+
+transition:.35s;
+
+font-weight:600;
+
+}
+
+.btn-principal{
+
+background:var(--vermelho);
+
+color:white;
+
+padding:16px 38px;
+
+border-radius:15px;
+
+font-size:17px;
+
+box-shadow:var(--sombra);
+
+}
+
+.btn-principal:hover{
+
+background:var(--vermelho-hover);
+
+transform:translateY(-3px);
+
+}
+
+.card{
+
+background:white;
+
+border-radius:25px;
+
+padding:28px;
+
+box-shadow:var(--sombra);
+
+transition:.35s;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+}
+
+input,
+select{
+
+width:100%;
+
+padding:16px;
+
+margin:10px 0;
+
+border-radius:14px;
+
+border:2px solid #eee;
+
+font-size:16px;
+
+transition:.3s;
+
+background:white;
+
+}
+
+input:focus,
+select:focus{
+
+outline:none;
+
+border-color:var(--vermelho);
+
+box-shadow:0 0 10px rgba(177,18,38,.15);
+
+}
+
+h1{
+
+font-size:42px;
+
+font-weight:700;
+
+}
+
+h2{
+
+font-size:32px;
+
+font-weight:700;
+
+}
+
+h3{
+
+font-size:22px;
+
+}
+
+p{
+
+line-height:1.8;
+
+color:var(--texto2);
+
+}
+
+.fade{
+
+animation:fade .8s;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ===========================================
+   HEADER
+=========================================== */
+
+header{
+
+width:100%;
+
+height:80px;
+
+background:var(--branco);
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+padding:0 8%;
+
+position:sticky;
+
+top:0;
+
+z-index:999;
+
+box-shadow:0 2px 20px rgba(0,0,0,.05);
+
+}
+
+.logo{
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+font-weight:700;
+
+font-size:26px;
+
+color:var(--vermelho);
+
+}
+
+.logo i{
+
+font-size:34px;
+
+color:var(--vermelho);
+
+}
+
+nav{
+
+display:flex;
+
+align-items:center;
+
+gap:25px;
+
+}
+
+nav a{
+
+text-decoration:none;
+
+color:#555;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+nav a:hover{
+
+color:var(--vermelho);
+
+}
+
+/* ===========================================
+   LAYOUT
+=========================================== */
+
+.pagina{
+
+width:min(1200px,92%);
+
+margin:45px auto;
+
+animation:fade .8s;
+
+}
+
+.topo{
+
+margin-bottom:35px;
+
+}
+
+.topo h2{
+
+color:var(--vermelho);
+
+margin-bottom:10px;
+
+}
+
+.topo p{
+
+font-size:17px;
+
+}
+
+.cards{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:25px;
+
+margin-top:30px;
+
+}
+
+.card{
+
+display:flex;
+
+flex-direction:column;
+
+gap:12px;
+
+}
+
+.card h3{
+
+color:var(--vermelho);
+
+}
+
+/* ===========================================
+   MENU APP
+=========================================== */
+
+.menu-inferior{
+
+position:fixed;
+
+bottom:20px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+background:white;
+
+padding:14px 30px;
+
+border-radius:22px;
+
+box-shadow:0 12px 30px rgba(0,0,0,.12);
+
+display:flex;
+
+gap:35px;
+
+z-index:999;
+
+}
+
+.menu-inferior a{
+
+text-decoration:none;
+
+font-size:14px;
+
+font-weight:600;
+
+color:#777;
+
+text-align:center;
+
+transition:.3s;
+
+}
+
+.menu-inferior a:hover{
+
+color:var(--vermelho);
+
+transform:translateY(-4px);
+
+}
+
+.menu-inferior .ativo{
+
+color:var(--vermelho);
+
+}
+
+/* ===========================================
+   SPLASH
+=========================================== */
+
+.splash{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:white;
+
+}
+
+.splash-container{
+
+text-align:center;
+
+animation:fade 1s;
+
+}
+
+.splash .logo{
+
+width:140px;
+
+height:140px;
+
+border-radius:50%;
+
+background:var(--vermelho);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+margin:auto;
+
+font-size:65px;
+
+color:white;
+
+box-shadow:0 15px 35px rgba(177,18,38,.35);
+
+animation:pulse 2s infinite;
+
+}
+
+.splash h1{
+
+margin-top:35px;
+
+color:var(--vermelho);
+
+font-size:48px;
+
+}
+
+.splash p{
+
+margin-top:12px;
+
+font-size:18px;
+
+}
+
+.loader{
+
+display:flex;
+
+justify-content:center;
+
+gap:10px;
+
+margin-top:45px;
+
+}
+
+.loader span{
+
+width:14px;
+
+height:14px;
+
+border-radius:50%;
+
+background:var(--vermelho);
+
+animation:loader 1s infinite;
+
+}
+
+.loader span:nth-child(2){
+
+animation-delay:.2s;
+
+}
+
+.loader span:nth-child(3){
+
+animation-delay:.4s;
+
+}
+
+@keyframes loader{
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+}
+
+@keyframes pulse{
+
+50%{
+
+transform:scale(1.08);
+
+}
+
+}
+
+/* ===========================================
+   RESPONSIVO
+=========================================== */
+
+@media(max-width:900px){
+
+header{
+
+padding:20px;
+
+}
+
+nav{
+
+display:none;
+
+}
+
+.menu-inferior{
+
+width:92%;
+
+justify-content:space-around;
+
+gap:10px;
+
+padding:14px;
+
+}
+
+.cards{
+
+grid-template-columns:1fr;
+
+}
+
+h1{
+
+font-size:34px;
+
+}
+
+h2{
+
+font-size:28px;
+
+}
+
+}
+
+/* ===========================================
+   LOGIN / CADASTRO
+=========================================== */
+
+.login-container,
+.cadastro-container{
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:40px;
+
+background:linear-gradient(135deg,#fafafa,#ececec);
+
+}
+
+.login-card,
+.cadastro-card{
+
+width:100%;
+
+max-width:500px;
+
+background:white;
+
+padding:45px;
+
+border-radius:30px;
+
+box-shadow:0 20px 40px rgba(0,0,0,.10);
+
+animation:fade .8s;
+
+}
+
+.login-card h1,
+.cadastro-card h1{
+
+color:var(--vermelho);
+
+text-align:center;
+
+margin-bottom:10px;
+
+}
+
+.login-card p,
+.cadastro-card p{
+
+text-align:center;
+
+margin-bottom:30px;
+
+}
+
+.logo-login,
+.logo-cadastro{
+
+width:100px;
+
+height:100px;
+
+border-radius:50%;
+
+background:var(--vermelho);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:45px;
+
+color:white;
+
+margin:0 auto 25px;
+
+box-shadow:0 12px 25px rgba(177,18,38,.30);
+
+}
+
+.login-card button,
+.cadastro-card button{
+
+width:100%;
+
+margin-top:20px;
+
+padding:16px;
+
+background:var(--vermelho);
+
+color:white;
+
+border:none;
+
+border-radius:15px;
+
+font-size:17px;
+
+font-weight:600;
+
+transition:.35s;
+
+}
+
+.login-card button:hover,
+.cadastro-card button:hover{
+
+background:var(--vermelho-hover);
+
+transform:translateY(-3px);
+
+}
+
+/* ===========================================
+   APRESENTAÇÃO
+=========================================== */
+
+.apresentacao{
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:30px;
+
+background:#f6f7fb;
+
+}
+
+.apresentacao-card{
+
+background:white;
+
+max-width:550px;
+
+padding:50px;
+
+border-radius:35px;
+
+box-shadow:0 20px 45px rgba(0,0,0,.08);
+
+text-align:center;
+
+animation:fade .8s;
+
+}
+
+.apresentacao-card h1{
+
+color:var(--vermelho);
+
+margin:25px 0;
+
+font-size:42px;
+
+}
+
+.apresentacao-card p{
+
+margin-bottom:20px;
+
+}
+
+.indicadores{
+
+display:flex;
+
+justify-content:center;
+
+gap:12px;
+
+margin:35px 0;
+
+}
+
+.indicadores span{
+
+width:12px;
+
+height:12px;
+
+background:#ddd;
+
+border-radius:50%;
+
+}
+
+.indicadores .ativo{
+
+background:var(--vermelho);
+
+transform:scale(1.2);
+
+}
+
+.apresentacao-card button{
+
+padding:16px 45px;
+
+background:var(--vermelho);
+
+color:white;
+
+border-radius:15px;
+
+font-size:17px;
+
+}
+
+.apresentacao-card button:hover{
+
+background:var(--vermelho-hover);
+
+}
+
+/* ===========================================
+   DASHBOARD
+=========================================== */
+
+.dashboard{
+
+width:min(1200px,92%);
+
+margin:40px auto 120px;
+
+}
+
+.dashboard .cards{
+
+margin-top:40px;
+
+}
+
+.dashboard .card{
+
+text-align:center;
+
+padding:35px;
+
+}
+
+.dashboard .card h1{
+
+font-size:45px;
+
+color:var(--vermelho);
+
+margin:15px 0;
+
+}
+
+.dashboard .btn-principal{
+
+display:block;
+
+margin:40px auto;
+
+}
+
+/* ===========================================
+   MONITORAMENTO
+=========================================== */
+
+.cards-monitoramento{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:25px;
+
+margin:35px 0;
+
+}
+
+.card-monitor{
+
+background:white;
+
+padding:30px;
+
+border-radius:25px;
+
+text-align:center;
+
+box-shadow:var(--sombra);
+
+transition:.35s;
+
+}
+
+.card-monitor:hover{
+
+transform:translateY(-8px);
+
+}
+
+.card-monitor h1{
+
+margin:15px 0;
+
+font-size:42px;
+
+color:var(--vermelho);
+
+}
+
+.icone{
+
+font-size:45px;
+
+margin-bottom:18px;
+
+}
+
+/* ===========================================
+   RELATÓRIO
+=========================================== */
+
+.relatorio{
+
+width:min(1200px,92%);
+
+margin:40px auto 120px;
+
+}
+
+.grafico{
+
+background:white;
+
+padding:35px;
+
+border-radius:25px;
+
+box-shadow:var(--sombra);
+
+margin:30px 0;
+
+}
+
+.barra{
+
+width:100%;
+
+height:14px;
+
+background:#ececec;
+
+border-radius:30px;
+
+overflow:hidden;
+
+margin-top:12px;
+
+}
+
+.progresso{
+
+height:100%;
+
+background:linear-gradient(90deg,#B11226,#e63946);
+
+border-radius:30px;
+
+animation:carregar 1.2s;
+
+}
+
+@keyframes carregar{
+
+from{
+
+width:0;
+
+}
+
+}
+
+/* ===========================================
+   CONQUISTAS
+=========================================== */
+
+.conquistas{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:25px;
+
+margin-top:35px;
+
+}
+
+.conquista{
+
+background:white;
+
+padding:30px;
+
+border-radius:25px;
+
+text-align:center;
+
+box-shadow:var(--sombra);
+
+transition:.35s;
+
+}
+
+.conquista:hover{
+
+transform:translateY(-8px);
+
+}
+
+.medalha{
+
+font-size:60px;
+
+margin-bottom:15px;
+
+}
+
+.bloqueada{
+
+opacity:.45;
+
+filter:grayscale(100%);
+
+}
+
+/* ===========================================
+   CONFIGURAÇÕES
+=========================================== */
+
+.config-box{
+
+background:white;
+
+padding:35px;
+
+border-radius:25px;
+
+box-shadow:var(--sombra);
+
+margin:25px 0;
+
+}
+
+.config-box h3{
+
+color:var(--vermelho);
+
+margin-bottom:15px;
+
+}
+
+.config-box label{
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+padding:12px 0;
+
+font-weight:500;
+
+}
+
+.sair{
+
+background:#444 !important;
+
+margin-top:20px;
+
+}
+
+.sair:hover{
+
+background:#222 !important;
+
+}
+
+/* ===========================================
+   SOBRE
+=========================================== */
+
+.sobre{
+
+background:white;
+
+padding:45px;
+
+border-radius:30px;
+
+box-shadow:var(--sombra);
+
+margin:40px auto;
+
+}
+
+.sobre h2{
+
+color:var(--vermelho);
+
+margin-bottom:20px;
+
+}
+
+.sobre p{
+
+margin-bottom:18px;
+
+line-height:1.8;
+
+}
+
+/* ===========================================
+   EFEITOS
+=========================================== */
+
+.card,
+.card-monitor,
+.conquista,
+.config-box{
+
+transition:.35s;
+
+}
+
+.card:hover,
+.card-monitor:hover,
+.conquista:hover,
+.config-box:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 20px 45px rgba(0,0,0,.12);
+
+}
+
+button:active{
+
+transform:scale(.98);
+
+}
+
+/* ===========================================
+   DETALHES PREMIUM
+=========================================== */
+
+.vermelho{
+
+background:linear-gradient(135deg,#B11226,#D62839);
+
+color:white;
+
+}
+
+.card-destaque{
+
+background:linear-gradient(135deg,#B11226,#D62839);
+
+color:white;
+
+border-radius:25px;
+
+padding:30px;
+
+box-shadow:0 20px 40px rgba(177,18,38,.25);
+
+}
+
+.card-destaque h1,
+.card-destaque h2,
+.card-destaque h3,
+.card-destaque p{
+
+color:white;
+
+}
+
+/* ===========================================
+   ANIMAÇÕES
+=========================================== */
+
+@keyframes subir{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+@keyframes aparecer{
+
+from{
+
+opacity:0;
+
+}
+
+to{
+
+opacity:1;
+
+}
+
+}
+
+.animar{
+
+animation:subir .8s ease;
+
+}
+
+.fade{
+
+animation:aparecer 1s;
+
+}
+
+/* ===========================================
+   BOTÕES
+=========================================== */
+
+.btn-secundario{
+
+background:white;
+
+color:var(--vermelho);
+
+border:2px solid var(--vermelho);
+
+padding:15px 35px;
+
+border-radius:15px;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+.btn-secundario:hover{
+
+background:var(--vermelho);
+
+color:white;
+
+}
+
+/* ===========================================
+   MOBILE
+=========================================== */
+
+@media(max-width:768px){
+
+header{
+
+padding:18px;
+
+}
+
+.logo h1{
+
+font-size:24px;
+
+}
+
+.dashboard{
+
+margin-bottom:130px;
+
+}
+
+.login-card,
+.cadastro-card,
+.apresentacao-card{
+
+padding:30px;
+
+}
+
+.card,
+.card-monitor,
+.conquista{
+
+padding:22px;
+
+}
+
+.btn-principal{
+
+width:100%;
+
+}
+
+.menu-inferior{
+
+padding:12px;
+
+border-radius:18px;
+
+}
+
+}
+
+/* ===========================================
+   SCROLL
+=========================================== */
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#efefef;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#B11226;
+
+border-radius:30px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+background:#8f0d1d;
+
+}
+
+::selection{
+
+background:#B11226;
+
+color:white;
+
+}
+
+/* ===========================================
+   MODO ESCURO
+=========================================== */
+
+body.dark{
+
+    background:#121212;
+    color:#f5f5f5;
+
+}
+
+body.dark header{
+
+    background:#1c1c1c;
+
+}
+
+body.dark .card,
+body.dark .card-monitor,
+body.dark .config-box,
+body.dark .conquista,
+body.dark .grafico,
+body.dark .sobre,
+body.dark .login-card,
+body.dark .cadastro-card,
+body.dark .apresentacao-card{
+
+    background:#202020;
+    color:white;
+
+}
+
+body.dark p{
+
+    color:#cfcfcf;
+
+}
+
+body.dark h1,
+body.dark h2,
+body.dark h3{
+
+    color:white;
+
+}
+
+body.dark input,
+body.dark select{
+
+    background:#2a2a2a;
+    color:white;
+    border:2px solid #444;
+
+}
+
+body.dark input::placeholder{
+
+    color:#bbb;
+
+}
+
+body.dark .menu-inferior{
+
+    background:#1e1e1e;
+
+}
+
+body.dark .menu-inferior a{
+
+    color:#ddd;
+
+}
+
+body.dark .menu-inferior .ativo{
+
+    color:#ff4d5d;
+
+}
+
+/* ===========================================
+   DASHBOARD PREMIUM
+=========================================== */
+
+.boas-vindas{
+
+padding:35px;
+
+margin-bottom:30px;
+
+border-radius:25px;
+
+}
+
+.boas-vindas h2{
+
+font-size:34px;
+
+margin-bottom:10px;
+
+}
+
+.dashboard .cards{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+gap:25px;
+
+margin-bottom:35px;
+
+}
+
+.dashboard .card{
+
+text-align:center;
+
+padding:35px 25px;
+
+border-radius:22px;
+
+background:white;
+
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+.dashboard .card i{
+
+font-size:42px;
+
+color:var(--vermelho);
+
+margin-bottom:20px;
+
+}
+
+.dashboard .card h1{
+
+font-size:42px;
+
+color:var(--vermelho);
+
+margin:10px 0;
+
+}
+
+.dashboard .btn-principal{
+
+display:block;
+
+margin:auto;
+
+width:260px;
+
+}
+
+/* Barra de progresso */
+
+.barra-saude{
+
+width:100%;
+
+height:18px;
+
+background:#ececec;
+
+border-radius:30px;
+
+overflow:hidden;
+
+margin-top:18px;
+
+}
+
+.barra-saude div{
+
+height:100%;
+
+width:92%;
+
+background:linear-gradient(90deg,#B11226,#ff5b6b);
+
+border-radius:30px;
+
+animation:carregar 2s;
+
+}
+
+/*=========================================
+ HEADER PREMIUM BLINKHOUR
+=========================================*/
+
+.topo{
+
+    position:sticky;
+
+    top:0;
+
+    width:100%;
+
+    height:80px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 45px;
+
+    background:rgba(255,255,255,.95);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:0 5px 25px rgba(0,0,0,.08);
+
+    z-index:999;
+
+}
+
+body.dark .topo{
+
+    background:#181818ee;
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.logo i{
+
+    font-size:34px;
+
+    color:#B11226;
+
+}
+
+.logo h1{
+
+    font-size:30px;
+
+    color:#B11226;
+
+    font-weight:700;
+
+}
+
+.menu{
+
+    display:flex;
+
+    gap:28px;
+
+}
+
+.menu a{
+
+    text-decoration:none;
+
+    color:#555;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.menu a:hover{
+
+    color:#B11226;
+
+}
+
+.acoes{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+.icone{
+
+    width:48px;
+
+    height:48px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#f4f4f4;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    transition:.3s;
+
+}
+
+.icone:hover{
+
+    background:#B11226;
+
+    color:white;
+
+    transform:scale(1.08);
+
+}
+
+.menu-mobile{
+
+    display:none;
+
+    width:48px;
+
+    height:48px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#f4f4f4;
+
+    cursor:pointer;
+
+    font-size:20px;
+
+}
+
+@media(max-width:900px){
+
+.menu{
+
+display:none;
+
+}
+
+.menu-mobile{
+
+display:block;
+
+}
+
+.topo{
+
+padding:0 20px;
+
+}
+
+.logo h1{
+
+font-size:24px;
+
+}
+
+}
+
+/* =================================
+   BLINKHOUR PREMIUM DESIGN
+================================= */
+
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+
+}
+
+
+body{
+
+    background:#f6f8fc;
+
+    color:#222;
+
+    min-height:100vh;
+
+}
+
+
+/* Fundo das páginas */
+
+.dashboard{
+
+    padding:40px;
+
+}
+
+
+
+/* =================================
+ HEADER PREMIUM
+================================= */
+
+
+.topo{
+
+    position:sticky;
+
+    top:0;
+
+    width:100%;
+
+    height:80px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:0 45px;
+
+    background:white;
+
+    box-shadow:0 8px 30px rgba(0,0,0,.08);
+
+    z-index:1000;
+
+}
+
+
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+
+
+.logo i{
+
+    font-size:35px;
+
+    color:#B11226;
+
+}
+
+
+
+.logo h1{
+
+    color:#B11226;
+
+    font-size:30px;
+
+}
+
+
+
+/* Menu */
+
+
+.menu{
+
+    display:flex;
+
+    gap:25px;
+
+}
+
+
+
+.menu a{
+
+    text-decoration:none;
+
+    color:#555;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+
+
+.menu a:hover{
+
+    color:#B11226;
+
+}
+
+
+
+/* Botões do topo */
+
+
+.acoes{
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+
+
+.icone{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    border:none;
+
+    cursor:pointer;
+
+    background:#f1f1f1;
+
+    font-size:18px;
+
+    transition:.3s;
+
+}
+
+
+
+.icone:hover{
+
+    background:#B11226;
+
+    color:white;
+
+    transform:scale(1.1);
+
+}
+
+/* =================================
+   CARDS PREMIUM
+================================= */
+
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:25px;
+
+    margin-top:30px;
+
+}
+
+
+
+
+
+.card{
+
+    background:rgba(255,255,255,0.9);
+
+    border-radius:25px;
+
+    padding:30px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+
+
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 25px 45px rgba(0,0,0,.15);
+
+}
+
+
+
+
+
+.card i{
+
+    font-size:35px;
+
+    color:#B11226;
+
+    margin-bottom:15px;
+
+}
+
+
+
+
+
+.card h3{
+
+    font-size:20px;
+
+    margin-bottom:10px;
+
+}
+
+
+
+
+
+.card h1{
+
+    font-size:42px;
+
+    color:#B11226;
+
+    margin:10px 0;
+
+}
+
+
+
+
+
+.card p{
+
+    color:#666;
+
+}
+
+
+
+
+
+/* brilho no card */
+
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:120px;
+
+    height:120px;
+
+    background:#B11226;
+
+    opacity:.08;
+
+    border-radius:50%;
+
+    right:-40px;
+
+    top:-40px;
+
+}
+
+
+
+
+
+/* =================================
+ CARD DE BOAS VINDAS
+================================= */
+
+
+.card-destaque{
+
+    background:linear-gradient(135deg,#B11226,#e63946);
+
+    color:white;
+
+    border-radius:30px;
+
+    padding:35px;
+
+    box-shadow:0 20px 40px rgba(177,18,38,.25);
+
+}
+
+
+
+
+
+.card-destaque h2{
+
+    font-size:32px;
+
+}
+
+
+
+
+
+.card-destaque p{
+
+    margin-top:10px;
+
+    color:white;
+
+}
+
+
+
+/* =================================
+ BARRA DE SAÚDE
+================================= */
+
+
+.barra-saude{
+
+    width:100%;
+
+    height:12px;
+
+    background:#eee;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin:15px 0;
+
+}
+
+
+
+
+
+.barra-saude div{
+
+    height:100%;
+
+    width:92%;
+
+    background:linear-gradient(90deg,#B11226,#ff6b6b);
+
+    border-radius:20px;
+
+}
+
+/* =================================
+   BOTÕES PREMIUM
+================================= */
+
+
+button,
+.btn-principal,
+.btn-secundario{
+
+    border:none;
+
+    cursor:pointer;
+
+    font-family:'Poppins',sans-serif;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+
+
+
+
+.btn-principal{
+
+    background:linear-gradient(135deg,#B11226,#e63946);
+
+    color:white;
+
+    padding:15px 35px;
+
+    border-radius:30px;
+
+    font-size:16px;
+
+    box-shadow:0 10px 25px rgba(177,18,38,.25);
+
+}
+
+
+
+
+
+.btn-principal:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 35px rgba(177,18,38,.35);
+
+}
+
+
+
+
+
+.btn-secundario{
+
+    background:#f1f1f1;
+
+    color:#B11226;
+
+    padding:12px 28px;
+
+    border-radius:25px;
+
+    font-size:15px;
+
+}
+
+
+
+
+
+.btn-secundario:hover{
+
+    background:#B11226;
+
+    color:white;
+
+}
+
+
+
+
+
+/* =================================
+ INPUTS PREMIUM
+================================= */
+
+
+input,
+select{
+
+    width:100%;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    border:2px solid #eee;
+
+    outline:none;
+
+    font-size:15px;
+
+    margin:8px 0;
+
+    transition:.3s;
+
+}
+
+
+
+
+
+input:focus,
+select:focus{
+
+    border-color:#B11226;
+
+    box-shadow:0 0 15px rgba(177,18,38,.15);
+
+}
+
+
+
+
+
+/* =================================
+ CADASTRO / LOGIN
+================================= */
+
+
+.cadastro-container,
+.login-container{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#f8f9ff,#fff);
+
+}
+
+
+
+
+
+.cadastro-card,
+.login-card{
+
+    width:420px;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:30px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.12);
+
+    text-align:center;
+
+}
+
+
+
+
+
+.logo-cadastro{
+
+    font-size:70px;
+
+    margin-bottom:15px;
+
+}
+
+
+
+
+
+.cadastro-card h1,
+.login-card h1{
+
+    color:#B11226;
+
+    margin-bottom:10px;
+
+}
+
+
+
+
+
+.cadastro-card p,
+.login-card p{
+
+    color:#777;
+
+    margin-bottom:25px;
+
+}

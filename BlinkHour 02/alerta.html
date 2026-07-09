@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Alerta de Piscar | BlinkHour</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+</head>
+
+
+<body>
+
+
+
+<header class="topo">
+
+
+<div class="logo">
+
+
+<i class="fa-solid fa-eye"></i>
+
+
+<h1>BlinkHour</h1>
+
+
+</div>
+
+
+
+
+
+<nav class="menu">
+
+
+<a href="dashboard.html">
+Início
+</a>
+
+
+<a href="monitoramento.html">
+Monitoramento
+</a>
+
+
+<a href="alerta.html">
+Alertas
+</a>
+
+
+<a href="relatorio.html">
+Relatórios
+</a>
+
+
+<a href="configuracoes.html">
+Configurações
+</a>
+
+
+<a href="sobre.html">
+Sobre
+</a>
+
+
+</nav>
+
+
+
+
+
+<div class="acoes">
+
+
+<button class="icone">
+
+<i class="fa-solid fa-bell"></i>
+
+</button>
+
+
+
+<button class="icone">
+
+<i class="fa-solid fa-user"></i>
+
+</button>
+
+
+</div>
+
+
+
+</header>
+
+
+
+
+
+
+<section class="dashboard">
+
+
+
+<div class="boas-vindas card-destaque">
+
+
+<h2>
+🔔 Alerta de Piscar
+</h2>
+
+
+<p>
+Configure lembretes para manter seus olhos saudáveis.
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="cards">
+
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-bell"></i>
+
+
+<h3>
+Lembretes
+</h3>
+
+
+<p>
+Ative ou desative os alertas.
+</p>
+
+
+
+<label>
+
+
+<input type="checkbox" checked>
+
+
+Ativado
+
+
+</label>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-clock"></i>
+
+
+<h3>
+Intervalo
+</h3>
+
+
+
+
+<select>
+
+
+<option>
+5 minutos
+</option>
+
+
+<option>
+10 minutos
+</option>
+
+
+<option selected>
+20 minutos
+</option>
+
+
+<option>
+30 minutos
+</option>
+
+
+
+</select>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-eye"></i>
+
+
+<h3>
+Último Alerta
+</h3>
+
+
+<h1>
+14:20
+</h1>
+
+
+<p>
+Olhe para longe por 20 segundos.
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<i class="fa-solid fa-heart"></i>
+
+
+<h3>
+Status
+</h3>
+
+
+<h1>
+Ativo
+</h1>
+
+
+<p>
+Os lembretes estão funcionando.
+</p>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<br>
+
+
+
+
+
+<button class="btn-principal" onclick="lembrarPiscar()">
+
+
+
+Testar Alerta
+
+
+
+</button>
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+<nav class="menu-inferior">
+
+
+<a href="dashboard.html">
+
+
+<i class="fa-solid fa-house"></i><br>
+
+
+Início
+
+
+</a>
+
+
+
+
+
+<a href="monitoramento.html">
+
+
+<i class="fa-solid fa-chart-line"></i><br>
+
+
+Monitor
+
+
+</a>
+
+
+
+
+
+<a href="alerta.html" class="ativo">
+
+
+<i class="fa-solid fa-bell"></i><br>
+
+
+Alerta
+
+
+</a>
+
+
+
+
+
+<a href="configuracoes.html">
+
+
+<i class="fa-solid fa-gear"></i><br>
+
+
+Config.
+
+
+</a>
+
+
+
+</nav>
+
+
+
+
+
+
+<script src="script.js"></script>
+
+
+
+</body>
+
+</html>
